@@ -38,6 +38,7 @@ import type { AgentEvent } from './ai/types.ts';
 import { emailStatus, testAlertEmail } from './email.ts';
 import { fetchQatarFees } from './qatarFees.ts';
 import { findDeals } from './deals.ts';
+import { searchAlaskaCalendar } from './alaskaLive.ts';
 
 const VERSION = '1.0.0';
 
@@ -174,6 +175,16 @@ route('GET', '/api/route-connections', ({ query }) => routeConnections(query.get
 
 // ------------------------------------------------------------------ live British Airways and Iberia (avios-cli)
 
+route('POST', '/api/alaska/live', async ({ req, res, body }) => {
+  sameOrigin(req);
+  const input = await body();
+  const controller = new AbortController();
+  const cancel = () => { if (!res.writableEnded) controller.abort(); };
+  res.once('close', cancel);
+  try { return await searchAlaskaCalendar(input, controller.signal); }
+  finally { res.off('close', cancel); }
+});
+
 route('GET', '/api/ba/status', () => baStatus());
 route('GET', '/api/ba/live', ({ query }) => baLiveCalendar({
   origin: query.get('from') ?? '', destination: query.get('to') ?? '', month: query.get('month') ?? '',
@@ -272,9 +283,37 @@ route('POST', '/api/watches', async ({ body }) => {
 route('GET', '/api/watches/:id', ({ params }) => getWatch(params.id) ?? (() => { throw new HttpError(404, 'Not found'); })());
 route('PATCH', '/api/watches/:id', async ({ params, body }) => updateWatch(params.id, await body()) ?? (() => { throw new HttpError(404, 'Not found'); })());
 route('DELETE', '/api/watches/:id', ({ params }) => ({ deleted: deleteWatch(params.id) }));
-route('POST', '/api/watches/:id/run', async ({ params }) => {
-  if (!getWatch(params.id)) throw new HttpError(404, 'Not found');
-  return runWatch(params.id, { manual: true });
+const liveWatchRuns = new Map<string, AbortController>();
+route('POST', '/api/watches/:id/run', async ({ params, req, res, body }) => {
+  const watch = getWatch(params.id);
+  if (!watch) throw new HttpError(404, 'Not found');
+  const input = await body() as { live?: unknown } | null;
+  const wantLive = watch.spec.kind === 'flight' && (!!watch.spec.liveEnrichment || input?.live === true);
+  if (!wantLive) {
+    if (input?.live === true) throw new HttpError(400, 'Live checks are only available for flight watches.');
+    return runWatch(params.id, { manual: true });
+  }
+  sameOrigin(req);
+  if (liveWatchRuns.has(params.id)) throw new HttpError(409, 'A live check is already running for this watch.');
+  const controller = new AbortController();
+  liveWatchRuns.set(params.id, controller);
+  const cancel = () => { if (!res.writableEnded) controller.abort(); };
+  res.once('close', cancel);
+  try {
+    return await runWatch(params.id, { manual: true, live: {
+      signal: controller.signal,
+      onProgress: (progress) => broadcast('watch-live', { watchId: params.id, ...progress }),
+    } });
+  } finally {
+    res.off('close', cancel);
+    liveWatchRuns.delete(params.id);
+  }
+});
+route('POST', '/api/watches/:id/live/stop', ({ params, req }) => {
+  sameOrigin(req);
+  const controller = liveWatchRuns.get(params.id);
+  controller?.abort();
+  return { stopping: !!controller };
 });
 route('GET', '/api/notifications', ({ query }) => ({ items: listNotifications(Number(query.get('limit') ?? 50)), unread: unreadCount() }));
 route('POST', '/api/notifications/read', async ({ body }) => {

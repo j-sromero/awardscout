@@ -148,10 +148,10 @@ export function Field({ label, hint, children, className }: { label?: ReactNode;
   );
 }
 
-export function Toggle({ checked, onChange, label, title }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode; title?: string }) {
+export function Toggle({ checked, onChange, label, title, disabled, className }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode; title?: string; disabled?: boolean; className?: string }) {
   return (
-    <label className="toggle" title={title}>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    <label className={cls('toggle', disabled && 'disabled', className)} title={title}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
       <span className="toggle-track"><span className="toggle-thumb" /></span>
       {label && <span>{label}</span>}
     </label>
@@ -183,7 +183,7 @@ export function PillSelect<T extends string | number>({ value, onChange, options
 }
 
 /** Searchable dropdown multi-select for long lists (programs, airlines). */
-export function MultiSelect({ value, onChange, options, placeholder, max, header, ariaLabel }: { value: string[]; onChange: (v: string[]) => void; options: { value: string; label: string; group?: string; hint?: string }[]; placeholder?: string; max?: number; header?: ReactNode; ariaLabel?: string }) {
+export function MultiSelect({ value, onChange, options, placeholder, max, header, ariaLabel, displayValue }: { value: string[]; onChange: (v: string[]) => void; options: { value: string; label: string; group?: string; hint?: string }[]; placeholder?: string; max?: number; header?: ReactNode; ariaLabel?: string; displayValue?: string }) {
   const { t } = useStore();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
@@ -196,7 +196,7 @@ export function MultiSelect({ value, onChange, options, placeholder, max, header
   }, [open]);
   const filtered = options.filter((o) => !q || o.label.toLowerCase().includes(q.toLowerCase()) || o.value.includes(q.toLowerCase()));
   const groups = [...new Set(filtered.map((o) => o.group ?? ''))];
-  const label = value.length === 0 ? placeholder : value.length <= 2 ? value.map((v) => options.find((o) => o.value === v)?.label ?? v).join(', ') : t('common.nSelected', { n: value.length });
+  const label = displayValue ?? (value.length === 0 ? placeholder : value.length <= 2 ? value.map((v) => options.find((o) => o.value === v)?.label ?? v).join(', ') : t('common.nSelected', { n: value.length }));
   return (
     <div className="multiselect" ref={ref} onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(false); ref.current?.querySelector<HTMLButtonElement>('.ms-trigger')?.focus(); } }}>
       <button type="button" aria-label={ariaLabel} className={cls('input ms-trigger', value.length === 0 && 'placeholder', value.length > 0 && 'has-clear')} onClick={() => setOpen(!open)} aria-expanded={open}>

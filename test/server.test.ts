@@ -69,6 +69,11 @@ test('Qatar fee endpoint rejects invalid airports and foreign origins', async ()
   assert.equal((await call('POST', '/api/avios/qatar-fees', { from: 'MAD', to: 'MAD' })).status, 400);
 });
 
+test('Alaska live search refuses cross-site and invalid requests before opening a browser', async () => {
+  assert.equal((await call('POST', '/api/alaska/live', {}, { origin: 'https://other.example' })).status, 403);
+  assert.equal((await call('POST', '/api/alaska/live', { origin: 'MAD', destination: 'MAD', date: '2027-02-05', adults: 2 })).status, 400);
+});
+
 test('balance refresh rejects foreign origins and unsupported accounts', async () => {
   assert.equal((await call('POST', '/api/ba/accounts/ba/balance', {}, { origin: 'https://other.example' })).status, 403);
   assert.equal((await call('POST', '/api/ba/accounts/aerlingus/balance', {})).status, 400);

@@ -28,6 +28,7 @@ function WatchForm({ draft, watch, onClose, onCreated }: { draft: WatchDraft; wa
   const [minSeats, setMinSeats] = useState(draft.kind === 'flight' ? draft.query.minSeats : undefined);
   const [maxPurchaseUsd, setMaxPurchaseUsd] = useState(watch?.spec.kind === 'flight' ? watch.spec.rules?.maxPurchaseUsd : undefined);
   const [bestOnly, setBestOnly] = useState(watch?.spec.kind === 'flight' && watch.spec.rules?.notifyMode === 'best');
+  const [liveEnrichment, setLiveEnrichment] = useState(watch?.spec.kind === 'flight' && !!watch.spec.liveEnrichment);
   const [busy, setBusy] = useState(false);
 
   const save = async () => {
@@ -35,7 +36,8 @@ function WatchForm({ draft, watch, onClose, onCreated }: { draft: WatchDraft; wa
     try {
       const spec = draft.kind === 'flight'
         ? { kind: 'flight' as const, query: { ...draft.query, maxMiles, directOnly, minSeats, includeTrips: false, force: undefined },
-          rules: { maxPurchaseUsd, notifyMode: bestOnly ? 'best' as const : 'new' as const } }
+          rules: { maxPurchaseUsd, notifyMode: bestOnly ? 'best' as const : 'new' as const },
+          ...(liveEnrichment ? { liveEnrichment: true } : {}) }
         : { kind: 'hotel' as const, query: { ...draft.query, maxPoints: maxMiles, force: undefined } };
       const w = watch ? await patch<Watch>(`/watches/${watch.id}`, { name, spec, intervalMinutes: interval })
         : await post<Watch>('/watches', { name, spec, intervalMinutes: interval, runNow });
@@ -76,6 +78,7 @@ function WatchForm({ draft, watch, onClose, onCreated }: { draft: WatchDraft; wa
         <Field label={t('watch.maximumCost')}><NumberInput value={maxPurchaseUsd} onChange={setMaxPurchaseUsd} min={0.01} step={1} placeholder={t('common.any')} /></Field>
         <Field label=" "><Toggle checked={directOnly} onChange={setDirectOnly} label={t('watch.nonstop')} /></Field>
         <Field className="span-2" label=" " hint={t('watch.bestHint')}><Toggle checked={bestOnly} onChange={setBestOnly} label={t('watch.bestOnly')} /></Field>
+        <Field className="span-2" label=" " hint={t('watch.live.hint')}><Toggle checked={liveEnrichment} onChange={setLiveEnrichment} label={t('watch.live.include')} /></Field>
         <p className="span-2 muted small">{t('watch.unknownHint')}</p>
         {watch && <p className="span-2 muted small">{t('watch.editBaseline')}</p>}
       </>}

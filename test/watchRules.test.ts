@@ -1,7 +1,7 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cacheClear, db } from '../server/db.ts';
-import { createWatch, getWatch, listNotifications, nonstopAtWatchFare, runWatch, updateWatch } from '../server/watcher.ts';
+import { createWatch, getWatch, listNotifications, nonstopAtWatchFare, runWatch, setWatchLiveCollector, updateWatch } from '../server/watcher.ts';
 import { bestWatchImprovement, flightWatchCost, validateFlightWatchRules } from '../server/watchRules.ts';
 import { DEFAULT_PURCHASE_OFFERS } from '../server/reference/purchaseOffers.ts';
 import { searchFlights, searchHotels, type FlightRow } from '../server/search.ts';
@@ -213,4 +213,85 @@ test('separate nonstop fares must meet the watch mileage, seat and cost limits',
   directSeats = 1;
   result = await runWatch(watch.id, { manual: true });
   assert.equal(result.watch.lastMatches.length, 1);
+});
+
+test('watch liveEnrichment toggle preserves matches, runs on scheduled checks and reports errors', async (t) => {
+  t.after(() => setWatchLiveCollector());
+  const raw = fixture<{ data: Record<string, unknown>[] }>('search-mad-tyo.json').data[0];
+  mockFetch((url) => {
+    if (url.hostname !== 'seats.aero' || !url.pathname.endsWith('/search')) return undefined;
+    return json({ data: [{ ...raw, ID: 'cached', UpdatedAt: new Date(Date.now() - 3600_000).toISOString() }], count: 1, hasMore: false, cursor: 1 });
+  });
+  const query = { origins: ['MAD'], destinations: ['NRT'], startDate: '2027-03-01', endDate: '2027-03-31', cabins: ['economy' as const] };
+  const watch = createWatch({ runNow: false, spec: { kind: 'flight', query } });
+  const baseline = await runWatch(watch.id, { manual: true });
+  const cached = baseline.watch.lastMatches[0];
+  const [row] = (await searchFlights({ ...query, noHistory: true })).rows;
+
+  let collectorCalls = 0;
+  let seen: { startDate?: string; endDate?: string } | undefined;
+  setWatchLiveCollector(async (q, opts) => {
+    collectorCalls++;
+    seen = q;
+    opts?.onProgress?.({ completed: 2, total: 2 });
+    const live = (id: string, extra: Partial<FlightRow>) => ({ ...row, key: id, availabilityId: id,
+      nonstop: undefined, direct: false, updatedAt: new Date().toISOString(), ...extra });
+    return {
+      rows: [live('live:same', { miles: cached.miles - 1000 }), live('live:new', { date: '2027-03-30', miles: cached.miles + 5000 })],
+      summary: { planned: 168, completed: 168, withResults: 2, errors: 25, limit: 200, stopped: false,
+        lastError: 'Live search failed for this route.' },
+    };
+  });
+
+  // Off by default: scheduled run does not invoke live collector.
+  const offRun = await runWatch(watch.id);
+  assert.equal(collectorCalls, 0);
+
+  // Enabling liveEnrichment preserves baseline lastRunAt and matches.
+  const toggled = updateWatch(watch.id, { spec: { kind: 'flight', query, liveEnrichment: true } })!;
+  assert.equal(toggled.lastRunAt, offRun.watch.lastRunAt);
+  assert.equal(toggled.matchCount, offRun.watch.matchCount);
+
+  // Scheduled run now invokes live collector automatically and merges results.
+  const scheduled = await runWatch(watch.id);
+  assert.equal(collectorCalls, 1);
+  assert.equal(seen?.startDate, '2027-03-01');
+  assert.equal(seen?.endDate, '2027-03-31');
+  assert.equal(scheduled.live?.withResults, 2);
+  assert.equal(scheduled.live?.betterFlights, 2);
+  assert.deepEqual(scheduled.watch.lastLive, scheduled.live);
+  assert.deepEqual(getWatch(watch.id)?.lastLive, scheduled.live);
+  assert.equal(scheduled.watch.lastError, null);
+  const same = scheduled.watch.lastMatches.find((m) => m.key === cached.key)!;
+  assert.equal(same.miles, cached.miles - 1000);
+  assert.ok(scheduled.watch.lastMatches.some((m) => m.key === 'live:new|economy'));
+  assert.deepEqual(scheduled.newMatches.map((m) => m.key).filter((key) => !key.endsWith('|nonstop')).sort(), [cached.key, 'live:new|economy'].sort());
+
+  setWatchLiveCollector(async () => ({
+    rows: [{ ...row, updatedAt: new Date().toISOString() }],
+    summary: { planned: 168, completed: 168, withResults: 1, errors: 25, limit: 200, stopped: false,
+      lastError: 'Live search failed for this route.' },
+  }));
+  const unchanged = await runWatch(watch.id);
+  assert.equal(unchanged.watch.lastLive?.betterFlights, 0);
+  assert.equal(unchanged.watch.lastLive?.errors, 25);
+  assert.equal(unchanged.watch.lastLive?.planned, 168);
+  assert.equal(unchanged.watch.lastError, null);
+  assert.equal(unchanged.watch.lastMatches.find((m) => m.key === cached.key)?.miles, cached.miles);
+
+  setWatchLiveCollector(async () => ({
+    rows: [],
+    summary: { planned: 168, completed: 10, withResults: 0, errors: 2, limit: 200, stopped: true },
+  }));
+  const stopped = await runWatch(watch.id);
+  assert.equal(stopped.live?.betterFlights, 0);
+  assert.equal(stopped.watch.lastMatches.find((m) => m.key === cached.key)?.miles, cached.miles);
+
+  // Failed live check reports error on watch card while preserving cached matches.
+  setWatchLiveCollector(async () => { throw new Error('Link a live-enabled Seats.aero account in Settings.'); });
+  const failed = await runWatch(watch.id);
+  assert.match(failed.liveError ?? '', /Link a live-enabled/);
+  assert.match(failed.watch.lastError ?? '', /Live check failed: Link a live-enabled/);
+  assert.equal(failed.watch.lastMatches.find((m) => m.key === cached.key)?.miles, cached.miles);
+  assert.equal(failed.watch.lastLive, undefined);
 });

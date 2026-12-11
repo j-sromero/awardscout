@@ -8,7 +8,7 @@ import { useStore, useAirports, useFavorites, airportCity } from '../lib/store.t
 import {
   CABINS, CABIN_COLOR, CABIN_LETTER, addDaysIso, fmtMiles, fmtUsd, fmtUsdExact, fmtTaxText, fmtDate, fmtInt, ageLabel, relTime, programShort, airlineName, toCsv, cls, programName,
 } from '../lib/format.ts';
-import { Tabs, CabinBadge, ProgramBadge, PillSelect, MultiSelect, NumberInput, Toggle, Empty, copyText } from './ui.tsx';
+import { Tabs, CabinBadge, ProgramBadge, PillSelect, MultiSelect, NumberInput, Toggle, Empty, Segmented, copyText } from './ui.tsx';
 import { CalendarHeatmap, type DayCell } from './CalendarHeatmap.tsx';
 import { MapView, type MapMarker, type MapArc } from './MapView.tsx';
 import { TripDetailsModal, type DetailsTarget } from './TripDetails.tsx';
@@ -17,6 +17,7 @@ import { summarizeAirports } from '../../../server/reference/places.ts';
 import type { Cabin, FlightQuery, FlightRow, FlightSummary, RoundTripResult, TripDetailsResponse } from '../lib/types.ts';
 import { MilesWithChart } from './AviosChart.tsx';
 import { BaLiveButton, BA_LIVE_SOURCES, FinnairAwardLink } from './BaLive.tsx';
+import { AlaskaLiveButton } from './AlaskaLive.tsx';
 import { filterFlightRows, matchesFlightFilters, type FlightFilters } from '../lib/flightFilters.ts';
 import { itineraryDuration } from '../lib/flightDuration.ts';
 import { compareFlightRows, compareRoundTripCombos, withSelectedComboTaxes, type ComboSortKey, type ResolvedCombo, type ResultSortKey, type SelectedComboTaxes } from '../lib/flightSort.ts';
@@ -65,7 +66,7 @@ export function FlightResults(props: FlightResultsProps) {
   const hasRt = !!roundTrip;
   const [view, setView] = useState<ResultsView>(props.initialView && (props.initialView !== 'roundtrip' || hasRt) ? props.initialView : hasRt ? 'roundtrip' : 'list');
   const [leg, setLeg] = useState<'out' | 'ret'>('out');
-  const [f, setF] = useState<Filters>({ cabins: query.cabins ?? [], sources: [], directOnly: false, day: null, origin: null, dest: null, sort: query.sort ?? 'miles', dir: 1 });
+  const [f, setF] = useState<Filters>({ cabins: query.cabins ?? [], sources: [], sourceMode: 'include', directOnly: false, day: null, origin: null, dest: null, sort: query.sort ?? 'miles', dir: 1 });
   const [limit, setLimit] = useState(compact ? 6 : 60);
   const [selectedCabins, setSelectedCabins] = useState<Record<string, Cabin>>({});
   const [legLimits, setLegLimits] = useState({ out: 6, ret: 6 });
@@ -243,7 +244,10 @@ export function FlightResults(props: FlightResultsProps) {
   };
 
   const effectiveQuery = (): FlightQuery => ({
-    ...query, cabins: f.cabins.length ? f.cabins : query.cabins, sources: f.sources.length ? f.sources : query.sources,
+    ...query, cabins: f.cabins.length ? f.cabins : query.cabins,
+    ...(f.sources.length && f.sourceMode === 'exclude'
+      ? { excludeSources: [...new Set([...(query.excludeSources ?? []), ...f.sources])] }
+      : { sources: f.sources.length ? f.sources : query.sources }),
     maxMiles: f.maxMiles ?? query.maxMiles, directOnly: f.directOnly || query.directOnly,
     minSeats: f.minSeats != null && query.minSeats != null ? Math.max(f.minSeats, query.minSeats) : f.minSeats ?? query.minSeats,
   });
@@ -377,11 +381,20 @@ export function FlightResults(props: FlightResultsProps) {
             }))} />
           {(presentPrograms.length > 1 || f.sources.length > 0) && (
             <div className="fb-item fb-programs">
-              <MultiSelect value={f.sources} onChange={(v) => set({ sources: v })} placeholder={`${t('common.programs')}: ${t('common.all')}`}
+              <MultiSelect value={f.sources} onChange={(v) => set({ sources: v })} ariaLabel={t('common.programs')}
+                placeholder={`${t('common.programs')}: ${t('common.all')}`}
+                displayValue={f.sources.length ? `${t('common.programs')}: ${t(f.sourceMode === 'exclude' ? 'browse.exclude' : 'browse.include')} ${f.sources.length}` : undefined}
                 options={presentPrograms.map((p) => {
                   const miles = filterChoices.filter((r) => r.source === p).map((r) => r.miles);
                   return { value: p, label: programShort(p), hint: miles.length ? fmtMiles(Math.min(...miles)) : '—' };
-                })} />
+                })}
+                header={<div className="browse-region-mode" role="group" aria-label={t('res.programMode')}>
+                  <Segmented value={f.sourceMode ?? 'include'} onChange={(sourceMode) => set({ sourceMode })} size="sm"
+                    items={[
+                      { value: 'include', label: t('browse.include') },
+                      { value: 'exclude', label: t('browse.exclude') },
+                    ]} />
+                </div>} />
             </div>
           )}
           {presentOrigins.length > 1 && (
@@ -395,7 +408,7 @@ export function FlightResults(props: FlightResultsProps) {
           <div className="fb-item fb-num"><NumberInput value={f.minSeats} onChange={(v) => set({ minSeats: v })} placeholder={t('res.minSeats')} min={1} max={9} /></div>
           <Toggle checked={f.directOnly} onChange={(v) => set({ directOnly: v })} label={t('res.directOnly')} />
           {(f.cabins.length > 0 || f.sources.length > 0 || !!f.origins?.length || f.maxMiles != null || f.directOnly || f.minSeats != null || f.day || f.origin || f.dest) && (
-            <button className="btn btn-xs btn-ghost" onClick={() => set({ cabins: [], sources: [], origins: [], maxMiles: undefined, directOnly: false, minSeats: undefined, day: null, origin: null, dest: null })}><X size={12} />{t('common.reset')}</button>
+            <button className="btn btn-xs btn-ghost" onClick={() => set({ cabins: [], sources: [], sourceMode: 'include', origins: [], maxMiles: undefined, directOnly: false, minSeats: undefined, day: null, origin: null, dest: null })}><X size={12} />{t('common.reset')}</button>
           )}
         </div>
       )}
@@ -481,6 +494,7 @@ export function FlightResults(props: FlightResultsProps) {
                         <SeatsLiveButton row={r} cabins={effectiveQuery().cabins ?? []} minSeats={effectiveQuery().minSeats} maxStops={query.directOnly || f.directOnly ? 0 : query.maxStops} minCabinPct={query.mixedCabinPct} />
                         <button className={cls('icon-btn', favs.has(favId(r)) && 'on')} title={t(favs.has(favId(r)) ? 'common.unfavorite' : 'common.favorite')} aria-pressed={favs.has(favId(r))} onClick={() => favorite(r)}><Star size={14} fill={favs.has(favId(r)) ? 'currentColor' : 'none'} /></button>
                         {BA_LIVE_SOURCES.has(r.source) && <BaLiveButton icon target={{ origin: r.origin, destination: r.destination, date: r.date, cabin: r.cabin, seen: { miles: r.miles, date: r.date, program: r.source } }} />}
+                        {r.source === 'alaska' && <AlaskaLiveButton icon target={{ origin: r.origin, destination: r.destination, date: r.date, adults: effectiveQuery().minSeats }} />}
                         {r.source === 'finnair' && <FinnairAwardLink icon origin={r.origin} destination={r.destination} date={r.date} />}
                         <button className="icon-btn" title={t('common.details')} onClick={() => openDetails(r)}><Info size={14} /></button>
                       </td>
@@ -519,7 +533,7 @@ export function FlightResults(props: FlightResultsProps) {
                         const cell = cells[c];
                         return (
                           <td key={c} className={cls('num matrix-cell', cell && 'has', cell && matrix.colMin[c] === cell.min && 'best')}
-                            onClick={() => cell && (set({ sources: [src], cabins: [c] }), setView('list'))}>
+                            onClick={() => cell && (set({ sources: [src], sourceMode: 'include', cabins: [c] }), setView('list'))}>
                             {cell ? <><span className="miles">{fmtMiles(cell.min)}</span><span className="muted small"> ×{cell.n}</span></> : <span className="dim">—</span>}
                           </td>
                         );
@@ -612,6 +626,7 @@ export function FlightResults(props: FlightResultsProps) {
                             </button>
                             <button type="button" className="btn btn-xs btn-ghost roundtrip-details" onClick={() => openDetails(r)}>{t('common.details')}</button>
                             <SeatsLiveButton row={r} cabins={effectiveQuery().cabins ?? []} minSeats={effectiveQuery().minSeats} maxStops={query.directOnly || f.directOnly ? 0 : query.maxStops} minCabinPct={query.mixedCabinPct} />
+                            {r.source === 'alaska' && <AlaskaLiveButton icon target={{ origin: r.origin, destination: r.destination, date: r.date, adults: effectiveQuery().minSeats }} />}
                             </div>
                           ); })}
                         </div>

@@ -9,12 +9,12 @@ export function filterFlightRows(rows: FlightRow[], filters: FlightFilters): Fli
 }
 
 export interface FlightFilters {
-  cabins: Cabin[]; sources: string[]; origins?: string[]; maxMiles?: number; directOnly: boolean; minSeats?: number;
+  cabins: Cabin[]; sources: string[]; sourceMode?: 'include' | 'exclude'; origins?: string[]; maxMiles?: number; directOnly: boolean; minSeats?: number;
 }
 
 export function matchesFlightFilters(row: FlightRow, filters: FlightFilters): boolean {
   return (!filters.cabins.length || filters.cabins.includes(row.cabin)) &&
-    (!filters.sources.length || filters.sources.includes(row.source)) &&
+    (!filters.sources.length || filters.sources.includes(row.source) === (filters.sourceMode !== 'exclude')) &&
     (!filters.origins?.length || filters.origins.includes(row.origin)) &&
     (filters.maxMiles == null || row.miles <= filters.maxMiles) &&
     (!filters.directOnly || row.direct) &&

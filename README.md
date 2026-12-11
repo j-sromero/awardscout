@@ -131,6 +131,7 @@ fast-flights 3.1.0 otherwise omits the best flights.
 
 ### Track
 - **Watchlist:** flight and hotel alerts that the server re-runs on a schedule. Both scheduled checks and **Run now** bypass the app's response cache to request updated availability; Seats.aero's own data can still lag behind airline availability. Scheduled checks respect the quota reserve (150 calls by default); **Run now** bypasses the reserve, but neither bypasses the API's daily limit. The backend must be running for scheduled checks. New matches trigger in-app and desktop notifications plus a live SSE feed, and each watch keeps a match history. Your existing seats.aero alerts are listed too.
+  - **Include live check** (flight watches only) is a per-watch toggle next to **Run now** (and in the watch editor). When enabled, both scheduled background runs and **Run now** run **Live enrichment** on the watch's routes using your linked Seats.aero account, subject to the same limits (tracked routes only, known unsupported routes skipped, at most **200 checks**, and scheduled runs still respect the quota reserve). Progress and **Stop** appear while a manual run is executing live checks. Newer live awards replace older cached observations of the same day, route, program and cabin and keep the cached award's identity so later cached-only runs do not re-alert. The saved outcome says whether live search added new or cheaper matching flights compared with that run's cached search (estimated cost for best-cost watches), followed by unsuccessful checks as **X/Y**; failed and unattempted checks both count towards X. Technical failures are available under **Details**. Empty or failed live checks never remove cached matches; planning errors or limit warnings are shown on the watch card. Toggling this option does not clear existing matches.
   Flight watches can be edited to set nonstop, minimum seats, and a maximum estimated per-passenger purchase cost including flight taxes. The estimate uses saved purchase benchmarks; Avios uses Boost x3 and requires eligible existing Avios whose acquisition cost is excluded. Unknown seat counts or costs are included and labeled, and unknown cost cannot be compared to the limit. The optional best-cost mode establishes a baseline on its first successful check, then alerts only when the lowest known estimated cost improves compared with the previous check. Editing conditions resets the baseline. Checks still use the search's page limit and may not see every available award.
   When availability includes a different-priced nonstop option, the watch shows it as a separate marked result if it meets the watch conditions. A nonstop badge means a nonstop option exists at the displayed miles and taxes; a row can still summarize multiple itineraries.
 - **Saved & history:** favorites (star any flight or hotel) and deduplicated search history; any entry re-runs with one click.
@@ -311,6 +312,38 @@ The Finnair link uses one adult and a mixed-cabin search. Sign in to Finnair in 
   - pauses live searching for 15 minutes after a block, including searches already queued for either programme.
 - Errors come back with a `code` (`not_installed`, `not_logged_in`, `expired`, `busy`, `blocked`, `login_in_progress`, `not_signed_in`…). A 429 also includes `retryAfter` and a `Retry-After` header.
 - This automates your own BA and Iberia accounts on avios.com. Use it sparingly and at your own risk.
+
+## Alaska Airlines live calendar
+
+Alaska award rows and trip details offer **Live on Alaska**, opening a Business
+award calendar for that route and month. It searches only when requested, using
+one visible Chrome/Chromium window. Set the number of adults (initially the
+search's minimum seats, or one) and press Search after changing it or the month.
+Only one Alaska search can run at a time. Closing the dialog cancels the search.
+
+The calendar shows Alaska's displayed lowest one-way Business fares in points
+and USD per person, which may be rounded. It does not verify flights, actual seat
+counts, nonstop service, or the cabin of each segment. Blank dates and failed
+checks do not establish that no awards exist. Confirm on Alaska before booking.
+Calendar results are not merged into Seats.aero observations or cached.
+
+The backend uses Playwright in the avios-cli Python environment by default
+(`pipx install avios-cli`); set `ALASKA_CALENDAR_PYTHON` to another Python with
+Playwright installed if needed. A desktop display and Chrome/Chromium are
+required. Session cookies are stored in a dedicated persistent browser profile
+at `~/.local/share/awardscout/alaska-browser` (override with
+`ALASKA_CALENDAR_PROFILE` or `--profile`); do not share or commit that profile.
+If Alaska presents a CAPTCHA, resolve it manually in the browser window within
+10 minutes; AwardScout does not disguise automation, solve, or bypass CAPTCHAs,
+and Alaska may still challenge subsequent searches. Airline availability and
+site automation can change or fail.
+
+The same browser workflow can be run as a standalone prototype:
+
+```bash
+$HOME/.local/share/pipx/venvs/avios-cli/bin/python scripts/alaska-calendar-poc.py \
+  MAD JFK 2026-12 --date 2026-12-12 --adults 2 --cabin business
+```
 
 ## Cash fare comparison (experimental, free)
 

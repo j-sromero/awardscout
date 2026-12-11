@@ -382,6 +382,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
 .toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
 .toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(14px); background: #fff; }
 .toggle input:focus-visible + .toggle-track { box-shadow: 0 0 0 3px var(--accent-soft); }
+.toggle.disabled { opacity: 0.55; cursor: not-allowed; }
 
 .segmented { display: inline-flex; align-items: center; min-height: 36px; padding: 3px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--border); gap: 2px; flex-wrap: wrap; }
 .segmented button { border: none; background: transparent; padding: 5px 12px; border-radius: var(--radius-xs); cursor: pointer; color: var(--muted); font-weight: 550; font-size: 13px; white-space: nowrap; transition: color 0.15s, background 0.15s; }
@@ -1879,6 +1880,44 @@ ul.av-foot { margin: 0; padding-left: 32px; }
 }
 .ba-live .cal-val { font-size: 12.5px; }
 .ba-live .cal-dot, .ba-dot { background: rgba(11, 14, 23, 0.8); width: 6px; height: 6px; }
+.alaska-live { gap: 16px; }
+.alaska-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.alaska-month-field { flex: 0 1 190px; }
+.alaska-adults-field { width: 100px; }
+.alaska-cabin-field { min-width: 90px; }
+.alaska-cabin { display: flex; align-items: center; height: 36px; color: var(--text-2); font-weight: 600; }
+.alaska-search { height: 36px; }
+.alaska-summary {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2);
+}
+.alaska-eyebrow { display: block; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.alaska-summary-price, .alaska-selected-price { color: var(--accent); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.alaska-summary-price span, .alaska-selected-price span { color: var(--text-2); font-size: 13px; font-weight: 500; }
+.alaska-summary-empty { margin: 4px 0; font-weight: 600; }
+.alaska-fetched { color: var(--muted); font-size: 11px; }
+.alaska-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 16px; align-items: stretch; }
+.alaska-calendar { max-width: none; }
+.alaska-calendar .cal-val { font-size: clamp(10px, 1.2vw, 12.5px); }
+.alaska-calendar-hint { margin: 12px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+.alaska-day-panel { min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-2); }
+.alaska-day-panel h3 { margin: 8px 0 18px; font-size: 16px; }
+.alaska-tax { margin: 5px 0 8px; color: var(--text); font-weight: 600; }
+.alaska-tax span { color: var(--muted); font-size: 12px; font-weight: 400; }
+.alaska-day-note { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.alaska-placeholder { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: var(--muted); }
+.alaska-placeholder svg { color: var(--accent); }
+.alaska-placeholder strong { color: var(--text); }
+.alaska-placeholder span { max-width: 230px; font-size: 12px; line-height: 1.5; }
+.modal:has(.alaska-live) .modal-foot { align-items: center; }
+@media (max-width: 700px) {
+  .alaska-layout { grid-template-columns: minmax(0, 1fr); }
+  .alaska-placeholder { min-height: 100px; }
+  .alaska-fetched { flex-basis: 100%; }
+  .modal:has(.alaska-live) .modal-foot { flex-wrap: wrap; justify-content: flex-start; }
+  .modal:has(.alaska-live) .modal-foot > .small { flex-basis: 100%; }
+  .modal:has(.alaska-live) .modal-foot > .spacer { display: none; }
+}
 .ba-legend { display: flex; align-items: center; gap: 6px; color: var(--muted); }
 .ba-legend-cell { position: relative; display: inline-block; width: 18px; height: 16px; border-radius: 4px; background: hsl(150 70% 50%); }
 .ba-legend-cell .ba-dot { position: absolute; top: 2px; right: 2px; border-radius: 50%; }
@@ -1972,3 +2011,8 @@ ul.av-foot { margin: 0; padding-left: 32px; }
   .wallet-account-identity { flex: 1; }
   .wallet-account .wallet-balance-input { width: 76px; }
 }
+.wc-live-progress { display: inline-flex; align-items: center; gap: 6px; }
+.wc-live-summary { position: relative; padding-right: 40px; }
+.wc-live-close { position: absolute; top: 4px; right: 4px; }
+.wc-live-toggle { height: 28px; font-size: 12.5px; color: var(--muted); padding: 0 4px; }
+.wc-live-toggle:hover:not(.disabled) { color: var(--text); }

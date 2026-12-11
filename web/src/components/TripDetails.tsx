@@ -10,6 +10,7 @@ import type { Cabin, FlightRow, TripDetailsResponse, TripSummary, TripSegment } 
 import type { ScheduleResult } from '../../../server/flightSchedules.ts';
 import { ChartDetail } from './AviosChart.tsx';
 import { BaLiveButton, BA_LIVE_SOURCES, FinnairAwardLink } from './BaLive.tsx';
+import { AlaskaLiveButton } from './AlaskaLive.tsx';
 import { bookingLinksForFlight } from '../../../server/bookingLinks.ts';
 import { SeatsLiveButton } from './SeatsLive.tsx';
 import { selectDetailTrips } from '../lib/tripSelection.ts';
@@ -98,6 +99,7 @@ export function TripDetailsBody({ target, onWatch, onClose, inline, preload }: {
             {BA_LIVE_SOURCES.has(row.source) && (
               <BaLiveButton onOpen={onClose} target={{ origin: row.origin, destination: row.destination, date: row.date, cabin: target.cabin ?? row.cabin, ...(row.miles != null ? { seen: { miles: row.miles, date: row.date, program: row.source } } : {}) }} />
             )}
+            {row.source === 'alaska' && <AlaskaLiveButton onOpen={onClose} target={{ origin: row.origin, destination: row.destination, date: row.date, adults: target.minSeats }} />}
             {row.source === 'finnair' && <FinnairAwardLink origin={row.origin} destination={row.destination} date={row.date} />}
             <SeatsLiveButton row={row} cabins={target.cabin ? [target.cabin] : undefined} minSeats={target.minSeats} maxStops={target.maxStops} minCabinPct={target.minCabinPct} />
             <button className="btn btn-sm" onClick={() => { onClose?.(); navigate(`/insights?o=${row.origin}&d=${row.destination}${row.cabin ? `&c=${row.cabin}` : ''}`); }}><LineChart size={14} />{t('res.priceHistory')}</button>

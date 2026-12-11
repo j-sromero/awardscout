@@ -206,3 +206,39 @@ export async function enrichLiveSearch(input: unknown) {
     ].filter(Boolean),
   };
 }
+
+export interface LiveCollectSummary {
+  planned: number; completed: number; withResults: number; errors: number; limit: number;
+  stopped: boolean; notice?: 'tooMany' | 'empty'; lastError?: string;
+}
+export interface LiveCollectOptions { signal?: AbortSignal; onProgress?: (progress: { completed: number; total: number }) => void }
+
+export async function collectLiveRows(query: FlightQuery, opts: LiveCollectOptions = {}): Promise<{ rows: FlightRow[]; summary: LiveCollectSummary }> {
+  const summary: LiveCollectSummary = { planned: 0, completed: 0, withResults: 0, errors: 0, limit: MAX_LIVE_BATCH, stopped: false };
+  let plan: LiveBatchPlan;
+  do {
+    if (opts.signal?.aborted) return { rows: [], summary: { ...summary, stopped: true } };
+    plan = await planLiveEnrichment(query, { trackedOnly: true, directoryBudget: 1 });
+  } while (plan.directoryMissing > 0);
+  summary.planned = plan.count;
+  summary.limit = plan.limit;
+  if (plan.count > plan.limit) return { rows: [], summary: { ...summary, notice: 'tooMany' } };
+  if (plan.count === 0) return { rows: [], summary: { ...summary, notice: 'empty' } };
+  const rows: FlightRow[] = [];
+  opts.onProgress?.({ completed: 0, total: plan.count });
+  for (const target of plan.requests) {
+    if (opts.signal?.aborted) { summary.stopped = true; break; }
+    try {
+      const found = normalizeLiveResult(await searchSeatsLive(target), query);
+      rows.push(...found);
+      if (found.length) summary.withResults++;
+    } catch (e) {
+      summary.errors++;
+      summary.lastError = e instanceof Error ? e.message : String(e);
+      if (e instanceof SeatsLiveError && [401, 409, 429].includes(e.status)) { summary.stopped = true; summary.completed++; break; }
+    }
+    summary.completed++;
+    opts.onProgress?.({ completed: summary.completed, total: plan.count });
+  }
+  return { rows, summary };
+}

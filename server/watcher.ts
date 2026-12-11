@@ -9,18 +9,43 @@ import { queueAlertEmail, processEmailQueue } from './email.ts';
 import { getPurchaseOffers } from './purchaseOffers.ts';
 import { bestWatchImprovement, flightWatchCost, validateFlightWatchRules, watchTaxesKnown, type FlightWatchRules } from './watchRules.ts';
 import { nonstopRow } from './nonstopRows.ts';
+import { collectLiveRows, type LiveCollectOptions, type LiveCollectSummary } from './liveEnrichment.ts';
+
+let liveCollector = collectLiveRows;
+export function setWatchLiveCollector(value?: typeof collectLiveRows) { liveCollector = value ?? collectLiveRows; }
+
+const liveIdentity = (row: FlightRow) => JSON.stringify([row.date, row.origin, row.destination, row.source, row.cabin]);
+
+// Live rows replace older observations of the same award but keep their match key so later cached-only runs don't re-alert.
+export function mergeWatchLiveRows(rows: FlightRow[], live: FlightRow[]): FlightRow[] {
+  const merged = new Map(rows.map((row) => [liveIdentity(row), row]));
+  for (const row of live) {
+    const id = liveIdentity(row);
+    const previous = merged.get(id);
+    if (!previous) merged.set(id, row);
+    else if (Date.parse(row.updatedAt) >= Date.parse(previous.updatedAt)) merged.set(id, { ...row, key: previous.key, availabilityId: previous.availabilityId });
+  }
+  return [...merged.values()];
+}
 
 export type WatchSpec =
-  | { kind: 'flight'; query: FlightQuery; label?: string; rules?: FlightWatchRules }
+  | { kind: 'flight'; query: FlightQuery; label?: string; rules?: FlightWatchRules; liveEnrichment?: boolean }
   | { kind: 'hotel'; query: HotelQuery; label?: string };
+
+function specConditionsKey(spec: WatchSpec): string {
+  if (spec.kind !== 'flight') return JSON.stringify(spec);
+  const { liveEnrichment: _live, ...rest } = spec;
+  return JSON.stringify(rest);
+}
 
 export interface WatchBest { miles: number; cabin?: string; source?: string; date?: string; origin?: string; destination?: string; taxesUsd?: number; name?: string; totalUsd?: number; nonstopAtFare?: boolean }
 export interface WatchMatch { key: string; title: string; miles: number; date: string; source: string; cabin?: string; route?: string; seats?: number; taxesUsd?: number; url?: string; totalUsd?: number; existingAvios?: number; unknownSeats?: boolean; unknownCost?: boolean; nonstopAtFare?: boolean }
+export interface WatchLiveSummary extends LiveCollectSummary { betterFlights: number }
 
 export interface Watch {
   id: string; name: string; spec: WatchSpec; intervalMinutes: number; active: boolean; createdAt: number;
   lastRunAt: number | null; nextRunAt: number | null; lastError: string | null; matchCount: number; best: WatchBest | null;
-  lastMatches: WatchMatch[];
+  lastMatches: WatchMatch[]; lastLive?: WatchLiveSummary;
 }
 
 export interface Notification { id: number; createdAt: number; watchId: string | null; title: string; body: string; data: unknown; read: boolean }
@@ -34,11 +59,12 @@ const listeners = new Set<(n: Notification) => void>();
 export function onNotification(fn: (n: Notification) => void) { listeners.add(fn); return () => listeners.delete(fn); }
 
 function toWatch(r: WatchRow): Watch {
-  const last = parseJson<{ matches?: WatchMatch[] }>(r.last_result, {});
+  const last = parseJson<{ matches?: WatchMatch[]; live?: WatchLiveSummary }>(r.last_result, {});
   return {
     id: r.id, name: r.name, spec: parseJson<WatchSpec>(r.query, { kind: 'flight', query: { origins: [], destinations: [] } }), intervalMinutes: r.interval_minutes,
     active: !!r.active, createdAt: r.created_at, lastRunAt: r.last_run_at, nextRunAt: r.next_run_at, lastError: r.last_error,
     matchCount: r.match_count ?? 0, best: parseJson<WatchBest | null>(r.best, null), lastMatches: last.matches ?? [],
+    ...(last.live ? { lastLive: last.live } : {}),
   };
 }
 
@@ -87,7 +113,7 @@ export function updateWatch(id: string, patch: { name?: string; spec?: WatchSpec
     patch.name ?? w.name, JSON.stringify(patch.spec ?? w.spec), interval, active ? 1 : 0,
     active && !w.active ? Date.now() : w.nextRunAt ?? Date.now(), id,
   );
-  if (patch.spec && JSON.stringify(patch.spec) !== JSON.stringify(w.spec)) {
+  if (patch.spec && specConditionsKey(patch.spec) !== specConditionsKey(w.spec)) {
     db.prepare('UPDATE watches SET last_run_at = NULL, last_result = NULL, match_count = 0, best = NULL, last_error = NULL WHERE id = ?').run(id);
   }
   return getWatch(id);
@@ -125,7 +151,7 @@ function nonstopWatchRow(row: FlightRow, query: FlightQuery, start: string, end:
   return filterRows([direct], { ...query, directOnly: true }, start, end)[0];
 }
 
-export async function runWatch(id: string, opts: { manual?: boolean } = {}): Promise<{ watch: Watch; newMatches: WatchMatch[]; skipped?: string }> {
+export async function runWatch(id: string, opts: { manual?: boolean; live?: LiveCollectOptions } = {}): Promise<{ watch: Watch; newMatches: WatchMatch[]; skipped?: string; live?: WatchLiveSummary; liveError?: string }> {
   const w = getWatch(id);
   if (!w) throw Object.assign(new Error('Watch not found'), { status: 404 });
   const settings = getSettings();
@@ -137,23 +163,50 @@ export async function runWatch(id: string, opts: { manual?: boolean } = {}): Pro
     db.prepare('UPDATE watches SET last_error = ?, next_run_at = ? WHERE id = ?').run(msg, now + Math.min(w.intervalMinutes, 120) * 60_000, id);
     return { watch: getWatch(id)!, newMatches: [], skipped: msg };
   }
+  let live: WatchLiveSummary | undefined, liveError: string | undefined;
   try {
     let matches: WatchMatch[] = [];
     if (w.spec.kind === 'flight') {
       const res = await searchFlights({ ...w.spec.query, roundTrip: null, force: true, limit: w.spec.rules ? Number.MAX_SAFE_INTEGER : 200, noHistory: true });
       const { rules, query } = w.spec;
-      const candidates = res.rows.flatMap((row) => {
-        const direct = query.directOnly ? undefined : nonstopWatchRow(row, query, res.resolved.startDate, res.resolved.endDate);
-        return [{ row, separate: false }, ...(direct ? [{ row: direct, separate: true }] : [])];
-      });
-      if (rules) {
-        const offers = getPurchaseOffers();
-        matches = candidates.map(({ row, separate }) => ({ ...flightMatch(row, query.minSeats),
-          ...(separate ? { key: `${row.availabilityId}|${row.cabin}|nonstop`, nonstopAtFare: true } : {}),
-          ...flightWatchCost(row, query.minSeats, offers) }))
-          .filter((match) => rules.maxPurchaseUsd === undefined || match.totalUsd === undefined || match.totalUsd <= rules.maxPurchaseUsd);
-      } else matches = candidates.map(({ row, separate }) => ({ ...flightMatch(row, query.minSeats),
-        ...(separate ? { key: `${row.availabilityId}|${row.cabin}|nonstop`, nonstopAtFare: true } : {}) }));
+      let rows = res.rows;
+      let liveRows: FlightRow[] = [];
+      if (w.spec.liveEnrichment || opts.live) {
+        try {
+          const collected = await liveCollector({ ...query, roundTrip: null, startDate: res.resolved.startDate, endDate: res.resolved.endDate }, opts.live ?? {});
+          live = { ...collected.summary, betterFlights: 0 };
+          liveRows = collected.rows;
+          rows = mergeWatchLiveRows(rows, collected.rows);
+        } catch (e) { liveError = e instanceof Error ? e.message : String(e); }
+      }
+      const toMatches = (input: FlightRow[]): WatchMatch[] => {
+        const candidates = input.flatMap((row) => {
+          const direct = query.directOnly ? undefined : nonstopWatchRow(row, query, res.resolved.startDate, res.resolved.endDate);
+          return [{ row, separate: false }, ...(direct ? [{ row: direct, separate: true }] : [])];
+        });
+        if (rules) {
+          const offers = getPurchaseOffers();
+          return candidates.map(({ row, separate }) => ({ ...flightMatch(row, query.minSeats),
+            ...(separate ? { key: `${row.availabilityId}|${row.cabin}|nonstop`, nonstopAtFare: true } : {}),
+            ...flightWatchCost(row, query.minSeats, offers) }))
+            .filter((match) => rules.maxPurchaseUsd === undefined || match.totalUsd === undefined || match.totalUsd <= rules.maxPurchaseUsd);
+        } else return candidates.map(({ row, separate }) => ({ ...flightMatch(row, query.minSeats),
+          ...(separate ? { key: `${row.availabilityId}|${row.cabin}|nonstop`, nonstopAtFare: true } : {}) }));
+      };
+      matches = toMatches(rows);
+      if (live) {
+        const cached = new Map(toMatches(res.rows).map((match) => [match.key, match]));
+        const liveIdentities = new Set(liveRows.map(liveIdentity));
+        const liveKeys = new Set(toMatches(rows.filter((row) => liveIdentities.has(liveIdentity(row)))).map((match) => match.key));
+        live.betterFlights = matches.filter((match) => {
+          if (!liveKeys.has(match.key)) return false;
+          const previous = cached.get(match.key);
+          if (!previous) return true;
+          return rules?.notifyMode === 'best'
+            ? match.totalUsd !== undefined && previous.totalUsd !== undefined && match.totalUsd < previous.totalUsd
+            : match.miles < previous.miles;
+        }).length;
+      }
     } else {
       const hq = w.spec.query;
       const res = await searchHotels({ ...hq, force: true, noHistory: true });
@@ -163,7 +216,7 @@ export async function runWatch(id: string, opts: { manual?: boolean } = {}): Pro
     }
     const bestMode = w.spec.kind === 'flight' && w.spec.rules?.notifyMode === 'best';
     const current = getWatch(id);
-    if (!current || JSON.stringify(current.spec) !== JSON.stringify(w.spec)) {
+    if (!current || specConditionsKey(current.spec) !== specConditionsKey(w.spec)) {
       if (!current) throw Object.assign(new Error('Watch was deleted while the check was running.'), { status: 404 });
       return { watch: current, newMatches: [], skipped: 'Watch conditions changed during the check; discarded outdated results.' };
     }
@@ -174,18 +227,23 @@ export async function runWatch(id: string, opts: { manual?: boolean } = {}): Pro
       : bestMode ? bestWatchImprovement(matches, w.lastMatches)
         : matches.filter((m) => !prev.has(m.key) || m.miles < prev.get(m.key)!.miles);
     const best = matches[0];
-    db.prepare('UPDATE watches SET last_run_at = ?, next_run_at = ?, last_result = ?, last_error = NULL, match_count = ?, best = ? WHERE id = ?').run(
-      now, now + current.intervalMinutes * 60_000, JSON.stringify({ matches: w.spec.kind === 'flight' && w.spec.rules ? matches : matches.slice(0, 300) }), matches.length,
+    const liveNote = liveError
+      ? `Live check failed: ${liveError}`
+      : live?.notice === 'tooMany'
+        ? `Live check skipped: ${live.planned} checks exceed the ${live.limit} limit.`
+        : null;
+    db.prepare('UPDATE watches SET last_run_at = ?, next_run_at = ?, last_result = ?, last_error = ?, match_count = ?, best = ? WHERE id = ?').run(
+      now, now + current.intervalMinutes * 60_000, JSON.stringify({ matches: w.spec.kind === 'flight' && w.spec.rules ? matches : matches.slice(0, 300), ...(live ? { live } : {}) }), liveNote, matches.length,
       best ? JSON.stringify({ miles: best.miles, cabin: best.cabin, source: best.source, date: best.date, name: best.title, taxesUsd: best.taxesUsd, totalUsd: best.totalUsd,
         nonstopAtFare: best.nonstopAtFare } satisfies WatchBest) : null, id,
     );
     if (fresh.length) notify(w, fresh);
     else if (!bestMode && w.lastRunAt === null && matches.length) notify(w, matches, true);
-    return { watch: getWatch(id)!, newMatches: fresh };
+    return { watch: getWatch(id)!, newMatches: fresh, ...(live ? { live } : {}), ...(liveError ? { liveError } : {}) };
   } catch (err) {
     const msg = (err as Error).message;
     const current = getWatch(id);
-    if (current && JSON.stringify(current.spec) === JSON.stringify(w.spec)) {
+    if (current && specConditionsKey(current.spec) === specConditionsKey(w.spec)) {
       db.prepare('UPDATE watches SET next_run_at = ?, last_error = ? WHERE id = ?').run(now + Math.min(current.intervalMinutes, 60) * 60_000, msg, id);
     }
     throw err;

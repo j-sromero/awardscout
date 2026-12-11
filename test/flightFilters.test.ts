@@ -13,6 +13,15 @@ test('origin filters allow multiple airports and clearing restores all rows', ()
   assert.deepEqual(filterFlightRows(rows, { ...filters, origins: ['MAD'], sources: ['iberia'] }), []);
 });
 
+test('program filters can include or exclude the selected programs', () => {
+  const filters: FlightFilters = { cabins: [], sources: ['qatar', 'alaska'], directOnly: false };
+  const rows = ['qatar', 'alaska', 'iberia'].map((source) => ({ origin: 'MAD', cabin: 'business', source, miles: 60000, direct: true } as FlightRow));
+  assert.deepEqual(filterFlightRows(rows, filters), [rows[0], rows[1]]);
+  assert.deepEqual(filterFlightRows(rows, { ...filters, sourceMode: 'include' }), [rows[0], rows[1]]);
+  assert.deepEqual(filterFlightRows(rows, { ...filters, sourceMode: 'exclude' }), [rows[2]]);
+  assert.deepEqual(filterFlightRows(rows, { ...filters, sources: [], sourceMode: 'exclude' }), rows);
+});
+
 test('flight filters apply consistently without a minimum-seat constraint', () => {
   const filters: FlightFilters = { cabins: ['business'], sources: ['qatar'], maxMiles: 70000, directOnly: false };
   const row = { cabin: 'business', source: 'qatar', miles: 60000, direct: true, seats: 2, seatsKnown: true } as FlightRow;

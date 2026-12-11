@@ -10,6 +10,7 @@ import { relTime, cls, fmtInt } from './lib/format.ts';
 import type { I18nKey } from './lib/i18n.ts';
 import { Toasts } from './components/ui.tsx';
 import { BaLiveHost } from './components/BaLive.tsx';
+import { AlaskaLiveHost } from './components/AlaskaLive.tsx';
 import { QuotaBars } from './components/WatchCard.tsx';
 import { quotaUsage } from '../../server/quotaUsage.ts';
 import { AssistantPage } from './pages/Assistant.tsx';
@@ -113,6 +114,7 @@ export function App() {
       </div>
       {palette && <Palette onClose={() => setPalette(false)} />}
       <BaLiveHost />
+      <AlaskaLiveHost />
       <Toasts />
     </div>
   );
