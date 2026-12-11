@@ -1,0 +1,32 @@
+node_modules/
+web/dist/
+*.log
+
+# Local credentials, sessions and exports.
+.env
+.env.*
+!.env.example
+!.env.email.example
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+exports/
+profiles/
+
+# Keep only public reference datasets from the runtime data directory.
+/data/*
+!/data/airports.json
+!/data/direct-routes.json
+!/data/qatar-award-fees.json
+!/data/qatar-calculator-observations.json
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

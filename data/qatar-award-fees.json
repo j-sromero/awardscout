@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "program": "qatar",
+  "operator": "QR",
+  "sourceUrl": "https://www.awardsplanner.com/qatar-award-fee-checker",
+  "collectedOn": "2026-12-05",
+  "reusePermission": "User confirmed permission to reuse AwardsPlanner estimates on 2026-12-05.",
+  "currency": "USD",
+  "travelYear": 2027,
+  "adults": 1,
+  "tripType": "one-way",
+  "estimated": true,
+  "notes": [
+    "Full cash taxes, fees and carrier-imposed charges for Qatar Privilege Club awards.",
+    "Estimates can differ from Qatar booking quotes by a few dollars.",
+    "Directional routes only; do not infer reverse-direction or connecting-route fees.",
+    "Doha layovers of roughly 12 hours or more add approximately USD 2.60, not included.",
+    "Mixed-cabin itineraries pay the higher cabin charge.",
+    "Missing cabin entries are unknown, not zero."
+  ],
+  "routes": [
+    {
+      "origin": "LHR",
+      "destination": "DOH",
+      "via": [],
+      "evidence": "Checker results inspected in shared browser.",
+      "fees": {
+        "economy": 273.25,
+        "business": 527.15
+      },
+      "localCurrency": "GBP",
+      "localFees": {
+        "economy": 211,
+        "business": 407
+      }
+    },
+    {
+      "origin": "LAX",
+      "destination": "DOH",
+      "via": [],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 102.05,
+        "business": 202.05
+      }
+    },
+    {
+      "origin": "MAD",
+      "destination": "SYD",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 228,
+        "business": 353
+      },
+      "localCurrency": "EUR",
+      "localFees": {
+        "economy": 211,
+        "business": 327
+      }
+    },
+    {
+      "origin": "JFK",
+      "destination": "BKK",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 163.9,
+        "business": 288.9
+      }
+    },
+    {
+      "origin": "CDG",
+      "destination": "CPT",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 231.2,
+        "business": 410.8
+      },
+      "localCurrency": "EUR",
+      "localFees": {
+        "economy": 214,
+        "business": 380
+      }
+    },
+    {
+      "origin": "AMS",
+      "destination": "JRO",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 308.73,
+        "business": 398.73
+      },
+      "localCurrency": "EUR",
+      "localFees": {
+        "economy": 286,
+        "business": 369
+      }
+    },
+    {
+      "origin": "NRT",
+      "destination": "DOH",
+      "via": [],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 101.05,
+        "business": 161.05
+      },
+      "localCurrency": "JPY",
+      "localFees": {
+        "economy": 16274,
+        "business": 25937
+      }
+    },
+    {
+      "origin": "MAD",
+      "destination": "PVG",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 155.7,
+        "business": 245.7
+      },
+      "localCurrency": "EUR",
+      "localFees": {
+        "economy": 144,
+        "business": 227
+      }
+    },
+    {
+      "origin": "SYD",
+      "destination": "DPS",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 248.2,
+        "business": 373.2
+      },
+      "localCurrency": "AUD",
+      "localFees": {
+        "economy": 378,
+        "business": 568
+      }
+    },
+    {
+      "origin": "PER",
+      "destination": "HKG",
+      "via": ["DOH"],
+      "evidence": "User-provided screenshot of checker results.",
+      "fees": {
+        "economy": 228.9,
+        "business": 352.4
+      },
+      "localCurrency": "AUD",
+      "localFees": {
+        "economy": 349,
+        "business": 537
+      }
+    },
+    {
+      "origin": "LHR",
+      "destination": "MLE",
+      "via": ["DOH"],
+      "evidence": "User-provided text of checker results.",
+      "fees": {
+        "economy": 338.4,
+        "business": 622.3
+      },
+      "localCurrency": "GBP",
+      "localFees": {
+        "economy": 261,
+        "business": 481
+      }
+    },
+    {
+      "origin": "MLE",
+      "destination": "LHR",
+      "via": ["DOH"],
+      "sourceUrl": null,
+      "travelYear": null,
+      "collectedOn": "2026-12-07",
+      "evidence": "User-provided approximate amounts on 2026-12-07; source and travel year not specified.",
+      "fees": {
+        "economy": 227.2,
+        "business": 457.2
+      }
+    },
+    {
+      "origin": "MLE",
+      "destination": "DOH",
+      "via": [],
+      "sourceUrl": null,
+      "travelYear": null,
+      "collectedOn": "2026-12-07",
+      "evidence": "User-provided approximate amounts on 2026-12-07; source and travel year not specified.",
+      "fees": {
+        "economy": 162.05,
+        "business": 362.05,
+        "first": 362.05
+      }
+    },
+    {
+      "origin": "DOH",
+      "destination": "MLE",
+      "via": [],
+      "sourceUrl": null,
+      "travelYear": null,
+      "collectedOn": "2026-12-07",
+      "evidence": "User-provided approximate amounts on 2026-12-07; source and travel year not specified.",
+      "fees": {
+        "economy": 99,
+        "business": 159,
+        "first": 159
+      },
+      "localCurrency": "QAR",
+      "localFees": {
+        "economy": 360,
+        "business": 580,
+        "first": 580
+      }
+    }
+  ]
+}

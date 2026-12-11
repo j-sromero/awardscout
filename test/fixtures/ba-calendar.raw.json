@@ -1,0 +1,34 @@
+{
+  "origin": "LON", "destination": "MAD", "month": "2027-01", "originCityName": "London", "destinationCityName": "Madrid",
+  "monthsAvailable": ["2026-12", "2027-01", "2027-02"],
+  "days": {
+    "2027-01-02": { "date": "2027-01-02", "availabilityLevel": 1, "journeys": [
+      { "journeyType": "direct", "totalDuration": 150, "direct": true, "flights": [
+        { "departureAirport": "LHR", "arrivalAirport": "MAD", "departureCity": "London", "arrivalCity": "Madrid",
+          "departureTime": "2027-01-02T07:15:00", "arrivalTime": "2027-01-02T10:45:00", "duration": 150, "peak": true,
+          "marketing": { "flightNumber": "0456", "carrier": "BA" }, "operating": { "flightNumber": "0456", "carrier": "BA" }, "equipment": "A320",
+          "availability": [
+            { "cabin": "M", "rbd": "X", "seatsAvailable": 2, "pricingProof": "signed-token-never-forwarded" },
+            { "cabin": "J", "rbd": "U", "seatsAvailable": 4 }
+          ] } ] } ] },
+    "2027-01-05": { "date": "2027-01-05", "availabilityLevel": 1, "journeys": [
+      { "journeyType": "direct", "totalDuration": 150, "direct": true, "flights": [
+        { "departureAirport": "LHR", "arrivalAirport": "MAD", "departureTime": "2027-01-05T07:15:00", "arrivalTime": "2027-01-05T10:45:00",
+          "duration": 150, "peak": false, "marketing": { "flightNumber": "0456", "carrier": "BA" }, "operating": { "flightNumber": "0456", "carrier": "BA" },
+          "availability": [
+            { "cabin": "M", "rbd": "X", "seatsAvailable": 9 },
+            { "cabin": "J", "rbd": "I", "seatsAvailable": 2 },
+            { "cabin": "J", "rbd": "U", "seatsAvailable": 0 }
+          ] } ] },
+      { "journeyType": "direct", "totalDuration": 145, "direct": true, "flights": [
+        { "departureAirport": "LHR", "arrivalAirport": "MAD", "departureTime": "2027-01-05T09:00:00", "arrivalTime": "2027-01-05T12:25:00",
+          "duration": 145, "peak": true, "marketing": { "flightNumber": "0718", "carrier": "IB" },
+          "availability": [ { "cabin": "Y", "rbd": "X", "seatsAvailable": 4 } ] } ] },
+      { "journeyType": "direct", "totalDuration": 140, "direct": true, "flights": [
+        { "departureAirport": "LCY", "arrivalAirport": "MAD", "departureTime": "2027-01-05T08:00:00", "arrivalTime": "2027-01-05T11:20:00",
+          "duration": 140, "peak": false, "marketing": { "flightNumber": "3272", "carrier": "BA" },
+          "availability": [ { "cabin": "M", "rbd": "X", "seatsAvailable": 0 } ] } ] }
+    ] },
+    "2027-01-06": { "date": "2027-01-06", "availabilityLevel": 3, "journeys": [] }
+  }
+}

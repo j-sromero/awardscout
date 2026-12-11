@@ -1,0 +1,3396 @@
+{
+  "source": "https://seats.aero/tools/releases",
+  "capturedAt": "2026-12-10T15:15:57.157Z",
+  "programs": {
+    "aeromexico": [
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "AM",
+        "name": "Aeromexico",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      }
+    ],
+    "aeroplan": [
+      {
+        "carrier": "ZH",
+        "name": "Shenzhen Airlines",
+        "daysOut": 358,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "FZ",
+        "name": "Flydubai",
+        "daysOut": 358,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 358,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "BR",
+        "name": "EVA Air",
+        "daysOut": 358,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "AI",
+        "name": "Air India",
+        "daysOut": 358,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 358,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "MS",
+        "name": "Egyptair",
+        "daysOut": 358,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 358,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "AD",
+        "name": "Azul Airlines",
+        "daysOut": 358,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "LO",
+        "name": "LOT Polish",
+        "daysOut": 357,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "LH",
+        "name": "Lufthansa",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "OS",
+        "name": "Austrian Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "LX",
+        "name": "SWISS",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "SA",
+        "name": "South African Airways",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "EN",
+        "name": "AirDolomiti",
+        "daysOut": 357,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "SN",
+        "name": "Brussels Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "VL",
+        "name": "Lufthansa City Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "MK",
+        "name": "Air Mauritius",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "EW",
+        "name": "Eurowings",
+        "daysOut": 357,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "NI",
+        "name": "Portugalia Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 357,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 357,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "XQ",
+        "name": "SunExpress",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "2L",
+        "name": "Helvetic Airways",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "WK",
+        "name": "Edelweiss Air",
+        "daysOut": 356,
+        "latestDate": "2027-11-21"
+      },
+      {
+        "carrier": "BT",
+        "name": "airBaltic",
+        "daysOut": 356,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "E6",
+        "name": "Eurowings (Malta)",
+        "daysOut": 356,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "EH",
+        "name": "ANA Wings",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "SQ",
+        "name": "Singapore Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "OU",
+        "name": "Croatia Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "4Y",
+        "name": "Discover Airlines",
+        "daysOut": 354,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "JV",
+        "name": "Bearskin Airlines",
+        "daysOut": 353,
+        "latestDate": "2027-11-17"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "WB",
+        "name": "RwandAir",
+        "daysOut": 345,
+        "latestDate": "2027-11-19"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 344,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "OA",
+        "name": "Olympic Air",
+        "daysOut": 343,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "5T",
+        "name": "Canadian North",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "VA",
+        "name": "Virgin Australia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "GF",
+        "name": "Gulf Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "JU",
+        "name": "Air Serbia",
+        "daysOut": 331,
+        "latestDate": "2027-10-28"
+      },
+      {
+        "carrier": "G3",
+        "name": "GOL Linhas Aereas Inteligentes",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 320,
+        "latestDate": "2027-10-26"
+      },
+      {
+        "carrier": "3H",
+        "name": "Air Inuit",
+        "daysOut": 236,
+        "latestDate": "2027-08-03"
+      },
+      {
+        "carrier": "TG",
+        "name": "THAI Airways",
+        "daysOut": 180,
+        "latestDate": "2027-06-07"
+      },
+      {
+        "carrier": "MO",
+        "name": "Calm Air",
+        "daysOut": 162,
+        "latestDate": "2027-04-30"
+      },
+      {
+        "carrier": "PB",
+        "name": "PAL Airlines",
+        "daysOut": 161,
+        "latestDate": "2027-04-30"
+      },
+      {
+        "carrier": "NQ",
+        "name": "Air Japan",
+        "daysOut": 127,
+        "latestDate": "2027-03-28"
+      },
+      {
+        "carrier": "YU",
+        "name": "EuroAtlantic Airways",
+        "daysOut": 126,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "H3",
+        "name": "THREE",
+        "daysOut": 125,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "YB",
+        "name": "Harbour Air Seaplanes",
+        "daysOut": 60,
+        "latestDate": "2027-02-07"
+      },
+      {
+        "carrier": "OZ",
+        "name": "Asiana Airlines",
+        "daysOut": 22,
+        "latestDate": "2026-12-16"
+      },
+      {
+        "carrier": "QK",
+        "name": "Air Canada Express",
+        "daysOut": 1,
+        "latestDate": "2026-12-05"
+      }
+    ],
+    "flyingblue": [
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 362,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "MU",
+        "name": "China Eastern",
+        "daysOut": 362,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 362,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 362,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 362,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "MF",
+        "name": "Xiamen Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "MK",
+        "name": "Air Mauritius",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "AE",
+        "name": "Mandarin Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "ME",
+        "name": "Middle East Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "PG",
+        "name": "Bangkok Airways",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "CI",
+        "name": "China Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "VN",
+        "name": "Vietnam Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "SB",
+        "name": "Aircalin",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "KQ",
+        "name": "Kenya Airways",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "BT",
+        "name": "airBaltic",
+        "daysOut": 361,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "RO",
+        "name": "Tarom",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "GA",
+        "name": "Garuda Indonesia",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "LY",
+        "name": "EL AL",
+        "daysOut": 360,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 359,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 354,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 345,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "T7",
+        "name": "Twin Jet",
+        "daysOut": 343,
+        "latestDate": "2027-10-29"
+      },
+      {
+        "carrier": "SK",
+        "name": "SAS Scandinavian",
+        "daysOut": 339,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "VS",
+        "name": "Virgin Atlantic",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "JQ",
+        "name": "Jetstar",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AR",
+        "name": "Aerolineas Argentinas",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "AM",
+        "name": "Aeromexico",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "G3",
+        "name": "GOL Linhas Aereas Inteligentes",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "WS",
+        "name": "WestJet",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "J7",
+        "name": "FlyGabon",
+        "daysOut": 328,
+        "latestDate": "2027-10-27"
+      },
+      {
+        "carrier": "WM",
+        "name": "Winair",
+        "daysOut": 328,
+        "latestDate": "2027-10-28"
+      },
+      {
+        "carrier": "GK",
+        "name": "Jetstar Japan",
+        "daysOut": 222,
+        "latestDate": "2027-06-29"
+      }
+    ],
+    "alaska": [
+      {
+        "carrier": "HU",
+        "name": "Hainan Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "FJ",
+        "name": "Fiji Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "TN",
+        "name": "Air Tahiti Nui",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "FI",
+        "name": "Icelandair",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "JX",
+        "name": "Starlux",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "RJ",
+        "name": "Royal Jordanian",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "PR",
+        "name": "Philippine Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "EI",
+        "name": "Aer Lingus",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "NU",
+        "name": "Japan Transocean Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "DE",
+        "name": "Condor",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "PD",
+        "name": "Porter Airlines Canada",
+        "daysOut": 315,
+        "latestDate": "2027-09-30"
+      }
+    ],
+    "american": [
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "FJ",
+        "name": "Fiji Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "TN",
+        "name": "Air Tahiti Nui",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "EI",
+        "name": "Aer Lingus",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "RJ",
+        "name": "Royal Jordanian",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "G3",
+        "name": "GOL Linhas Aereas Inteligentes",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "JA",
+        "name": "JetSmart",
+        "daysOut": 311,
+        "latestDate": "2027-09-30"
+      }
+    ],
+    "lifemiles": [
+      {
+        "carrier": "BR",
+        "name": "EVA Air",
+        "daysOut": 352,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "AI",
+        "name": "Air India",
+        "daysOut": 352,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "TG",
+        "name": "THAI Airways",
+        "daysOut": 352,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "SQ",
+        "name": "Singapore Airlines",
+        "daysOut": 352,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 352,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 352,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "MS",
+        "name": "Egyptair",
+        "daysOut": 351,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "LX",
+        "name": "SWISS",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 351,
+        "latestDate": "2027-11-19"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 351,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "SN",
+        "name": "Brussels Airlines",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "OS",
+        "name": "Austrian Airlines",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 351,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "LH",
+        "name": "Lufthansa",
+        "daysOut": 351,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 351,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "SA",
+        "name": "South African Airways",
+        "daysOut": 350,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "OU",
+        "name": "Croatia Airlines",
+        "daysOut": 348,
+        "latestDate": "2027-11-22"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 343,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 334,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "LO",
+        "name": "LOT Polish",
+        "daysOut": 271,
+        "latestDate": "2027-09-06"
+      },
+      {
+        "carrier": "OZ",
+        "name": "Asiana Airlines",
+        "daysOut": 13,
+        "latestDate": "2026-12-15"
+      }
+    ],
+    "azul": [
+      {
+        "carrier": "AD",
+        "name": "Azul Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      }
+    ],
+    "british": [
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 355,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "RJ",
+        "name": "Royal Jordanian",
+        "daysOut": 355,
+        "latestDate": "2027-11-16"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 354,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "EI",
+        "name": "Aer Lingus",
+        "daysOut": 341,
+        "latestDate": "2027-11-16"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 340,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 296,
+        "latestDate": "2027-09-28"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 223,
+        "latestDate": "2027-07-03"
+      }
+    ],
+    "asiamiles": [
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 357,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 355,
+        "latestDate": "2027-11-23"
+      },
+      {
+        "carrier": "ZH",
+        "name": "Shenzhen Airlines",
+        "daysOut": 354,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 354,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 354,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 353,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 250,
+        "latestDate": "2027-08-16"
+      }
+    ],
+    "delta": [
+      {
+        "carrier": "VS",
+        "name": "Virgin Atlantic",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "MF",
+        "name": "Xiamen Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "CI",
+        "name": "China Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "VN",
+        "name": "Vietnam Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "MU",
+        "name": "China Eastern",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "LY",
+        "name": "EL AL",
+        "daysOut": 332,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 332,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 332,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "AE",
+        "name": "Mandarin Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "ME",
+        "name": "Middle East Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "9K",
+        "name": "Cape Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "RO",
+        "name": "Tarom",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "GA",
+        "name": "Garuda Indonesia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AM",
+        "name": "Aeromexico",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WS",
+        "name": "WestJet",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "SK",
+        "name": "SAS Scandinavian",
+        "daysOut": 329,
+        "latestDate": "2027-11-04"
+      }
+    ],
+    "emirates": [
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 362,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 360,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "FZ",
+        "name": "Flydubai",
+        "daysOut": 360,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 360,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "PG",
+        "name": "Bangkok Airways",
+        "daysOut": 360,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 353,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 334,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-10-20"
+      },
+      {
+        "carrier": "JQ",
+        "name": "Jetstar",
+        "daysOut": 246,
+        "latestDate": "2027-07-30"
+      }
+    ],
+    "ethiopian": [
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 332,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      }
+    ],
+    "etihad": [
+      {
+        "carrier": "JX",
+        "name": "Starlux",
+        "daysOut": 357,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "QP",
+        "name": "Akasa Air",
+        "daysOut": 357,
+        "latestDate": "2027-11-24"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "MU",
+        "name": "China Eastern",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "VN",
+        "name": "Vietnam Airlines",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "A5",
+        "name": "Air France Hop",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 356,
+        "latestDate": "2027-12-01"
+      },
+      {
+        "carrier": "FM",
+        "name": "Shanghai Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "PG",
+        "name": "Bangkok Airways",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 353,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "LY",
+        "name": "EL AL",
+        "daysOut": 352,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 352,
+        "latestDate": "2027-11-24"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "DE",
+        "name": "Condor",
+        "daysOut": 351,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 350,
+        "latestDate": "2027-11-24"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 350,
+        "latestDate": "2027-11-21"
+      },
+      {
+        "carrier": "ZQ",
+        "name": "Annsett New Zealand (NZA)",
+        "daysOut": 350,
+        "latestDate": "2027-11-23"
+      },
+      {
+        "carrier": "NI",
+        "name": "Portugalia Airlines",
+        "daysOut": 349,
+        "latestDate": "2027-11-21"
+      },
+      {
+        "carrier": "HX",
+        "name": "Hong Kong Airlines",
+        "daysOut": 345,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "HU",
+        "name": "Hainan Airlines",
+        "daysOut": 344,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 344,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "2C",
+        "name": "SNCF",
+        "daysOut": 343,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "Q2",
+        "name": "Maldivian",
+        "daysOut": 337,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "B6",
+        "name": "jetBlue",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "GF",
+        "name": "Gulf Air",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "HM",
+        "name": "Air Seychelles",
+        "daysOut": 324,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "DI",
+        "name": "dba",
+        "daysOut": 125,
+        "latestDate": "2027-03-27"
+      }
+    ],
+    "finnair": [
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 360,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 360,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 354,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 353,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 249,
+        "latestDate": "2027-08-14"
+      }
+    ],
+    "frontier": [
+      {
+        "carrier": "F9",
+        "name": "Frontier Airlines",
+        "daysOut": 267,
+        "latestDate": "2027-08-16"
+      }
+    ],
+    "smiles": [
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 332,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 332,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "SN",
+        "name": "Brussels Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 332,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "BW",
+        "name": "Caribbean Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "SA",
+        "name": "South African Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "PG",
+        "name": "Bangkok Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "FZ",
+        "name": "Flydubai",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "DT",
+        "name": "TAAG Angola",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "EI",
+        "name": "Aer Lingus",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "H2",
+        "name": "Sky Airline",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "OB",
+        "name": "BOA Boliviana de Aviación",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "TG",
+        "name": "THAI Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "KQ",
+        "name": "Kenya Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 330,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "G3",
+        "name": "GOL Linhas Aereas Inteligentes",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "WS",
+        "name": "WestJet",
+        "daysOut": 330,
+        "latestDate": "2027-11-02"
+      },
+      {
+        "carrier": "HV",
+        "name": "Transavia",
+        "daysOut": 330,
+        "latestDate": "2027-10-29"
+      },
+      {
+        "carrier": "OS",
+        "name": "Austrian Airlines",
+        "daysOut": 330,
+        "latestDate": "2027-11-02"
+      },
+      {
+        "carrier": "AM",
+        "name": "Aeromexico",
+        "daysOut": 330,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "AR",
+        "name": "Aerolineas Argentinas",
+        "daysOut": 330,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "VY",
+        "name": "Vueling",
+        "daysOut": 330,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "FA",
+        "name": "FlySafair",
+        "daysOut": 330,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "MS",
+        "name": "Egyptair",
+        "daysOut": 330,
+        "latestDate": "2027-10-28"
+      },
+      {
+        "carrier": "VS",
+        "name": "Virgin Atlantic",
+        "daysOut": 329,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "WM",
+        "name": "Winair",
+        "daysOut": 329,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "HO",
+        "name": "Juneyao Air",
+        "daysOut": 329,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 329,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "GQ",
+        "name": "Sky Express Greece",
+        "daysOut": 329,
+        "latestDate": "2027-10-29"
+      },
+      {
+        "carrier": "JA",
+        "name": "JetSmart",
+        "daysOut": 303,
+        "latestDate": "2027-09-26"
+      },
+      {
+        "carrier": "HX",
+        "name": "Hong Kong Airlines",
+        "daysOut": 297,
+        "latestDate": "2027-09-29"
+      },
+      {
+        "carrier": "UP",
+        "name": "Bahamasair",
+        "daysOut": 207,
+        "latestDate": "2027-06-19"
+      },
+      {
+        "carrier": "OZ",
+        "name": "Asiana Airlines",
+        "daysOut": 19,
+        "latestDate": "2026-12-14"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 16,
+        "latestDate": "2026-12-15"
+      },
+      {
+        "carrier": "MU",
+        "name": "China Eastern",
+        "daysOut": 3,
+        "latestDate": "2026-11-30"
+      }
+    ],
+    "iberia": [
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 357,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 357,
+        "latestDate": "2027-11-17"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 356,
+        "latestDate": "2027-11-24"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 353,
+        "latestDate": "2027-11-21"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 342,
+        "latestDate": "2027-11-02"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 335,
+        "latestDate": "2027-10-25"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-01"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 330,
+        "latestDate": "2027-11-02"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 99,
+        "latestDate": "2027-03-03"
+      }
+    ],
+    "jal": [
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      }
+    ],
+    "jetblue": [
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "CI",
+        "name": "China Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "FI",
+        "name": "Icelandair",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "B6",
+        "name": "jetBlue",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "DE",
+        "name": "Condor",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      }
+    ],
+    "livelo": [
+      {
+        "carrier": "OB",
+        "name": "BOA Boliviana de Aviación",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "AD",
+        "name": "Azul Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "LH",
+        "name": "Lufthansa",
+        "daysOut": 332,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "JA",
+        "name": "JetSmart",
+        "daysOut": 332,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 332,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 332,
+        "latestDate": "2027-11-01"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 332,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "DM",
+        "name": "Arajet",
+        "daysOut": 332,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "AM",
+        "name": "Aeromexico",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WS",
+        "name": "WestJet",
+        "daysOut": 331,
+        "latestDate": "2027-11-01"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "H2",
+        "name": "Sky Airline",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "LX",
+        "name": "SWISS",
+        "daysOut": 330,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "B6",
+        "name": "jetBlue",
+        "daysOut": 330,
+        "latestDate": "2027-10-20"
+      },
+      {
+        "carrier": "G3",
+        "name": "GOL Linhas Aereas Inteligentes",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "AR",
+        "name": "Aerolineas Argentinas",
+        "daysOut": 314,
+        "latestDate": "2027-09-30"
+      },
+      {
+        "carrier": "ZP",
+        "name": "Paranair",
+        "daysOut": 264,
+        "latestDate": "2027-08-14"
+      }
+    ],
+    "lufthansa": [
+      {
+        "carrier": "AI",
+        "name": "Air India",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "LX",
+        "name": "SWISS",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "LH",
+        "name": "Lufthansa",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "SN",
+        "name": "Brussels Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "VL",
+        "name": "Lufthansa City Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "2L",
+        "name": "Helvetic Airways",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "SA",
+        "name": "South African Airways",
+        "daysOut": 361,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "OS",
+        "name": "Austrian Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "EN",
+        "name": "AirDolomiti",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "4Y",
+        "name": "Discover Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 361,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "WK",
+        "name": "Edelweiss Air",
+        "daysOut": 361,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "NI",
+        "name": "Portugalia Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 360,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "BR",
+        "name": "EVA Air",
+        "daysOut": 360,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "MS",
+        "name": "Egyptair",
+        "daysOut": 360,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "LO",
+        "name": "LOT Polish",
+        "daysOut": 356,
+        "latestDate": "2027-11-18"
+      },
+      {
+        "carrier": "OU",
+        "name": "Croatia Airlines",
+        "daysOut": 356,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-25"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "EH",
+        "name": "ANA Wings",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      },
+      {
+        "carrier": "BT",
+        "name": "airBaltic",
+        "daysOut": 345,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 344,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "LG",
+        "name": "Luxair",
+        "daysOut": 342,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "ZH",
+        "name": "Shenzhen Airlines",
+        "daysOut": 338,
+        "latestDate": "2027-10-24"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 336,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "OA",
+        "name": "Olympic Air",
+        "daysOut": 295,
+        "latestDate": "2027-09-24"
+      },
+      {
+        "carrier": "TG",
+        "name": "THAI Airways",
+        "daysOut": 180,
+        "latestDate": "2027-06-07"
+      },
+      {
+        "carrier": "YU",
+        "name": "EuroAtlantic Airways",
+        "daysOut": 126,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "H3",
+        "name": "THREE",
+        "daysOut": 122,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "NQ",
+        "name": "Air Japan",
+        "daysOut": 92,
+        "latestDate": "2027-03-10"
+      },
+      {
+        "carrier": "DX",
+        "name": "DAT",
+        "daysOut": 64,
+        "latestDate": "2027-01-31"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 3,
+        "latestDate": "2026-12-08"
+      },
+      {
+        "carrier": "R6",
+        "name": "RACSA",
+        "daysOut": 0,
+        "latestDate": "2026-12-01"
+      }
+    ],
+    "porter": [
+      {
+        "carrier": "PD",
+        "name": "Porter Airlines Canada",
+        "daysOut": 315,
+        "latestDate": "2027-09-30"
+      },
+      {
+        "carrier": "TS",
+        "name": "Air Transat",
+        "daysOut": 312,
+        "latestDate": "2027-09-30"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 284,
+        "latestDate": "2027-08-31"
+      },
+      {
+        "carrier": "P6",
+        "name": "Pascan Aviation",
+        "daysOut": 272,
+        "latestDate": "2027-08-31"
+      }
+    ],
+    "qantas": [
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "CI",
+        "name": "China Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "PG",
+        "name": "Bangkok Airways",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "LY",
+        "name": "EL AL",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "DE",
+        "name": "Condor",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "JL",
+        "name": "Japan Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "RJ",
+        "name": "Royal Jordanian",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "PR",
+        "name": "Philippine Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 360,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 359,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 359,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 355,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 354,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "QF",
+        "name": "Qantas",
+        "daysOut": 353,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "FJ",
+        "name": "Fiji Airways",
+        "daysOut": 353,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "JQ",
+        "name": "Jetstar",
+        "daysOut": 331,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "WS",
+        "name": "WestJet",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 320,
+        "latestDate": "2027-10-25"
+      },
+      {
+        "carrier": "GK",
+        "name": "Jetstar Japan",
+        "daysOut": 221,
+        "latestDate": "2027-06-29"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 3,
+        "latestDate": "2026-12-13"
+      }
+    ],
+    "qatar": [
+      {
+        "carrier": "MH",
+        "name": "Malaysia Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "WB",
+        "name": "RwandAir",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "ME",
+        "name": "Middle East Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-11-27"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 361,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "4Z",
+        "name": "Airlink",
+        "daysOut": 361,
+        "latestDate": "2027-12-02"
+      },
+      {
+        "carrier": "MF",
+        "name": "Xiamen Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-11-26"
+      },
+      {
+        "carrier": "AY",
+        "name": "Finnair",
+        "daysOut": 361,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "GA",
+        "name": "Garuda Indonesia",
+        "daysOut": 361,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "PR",
+        "name": "Philippine Airlines",
+        "daysOut": 361,
+        "latestDate": "2027-12-05"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 361,
+        "latestDate": "2027-12-06"
+      },
+      {
+        "carrier": "CX",
+        "name": "Cathay Pacific",
+        "daysOut": 360,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "RJ",
+        "name": "Royal Jordanian",
+        "daysOut": 360,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "IB",
+        "name": "Iberia",
+        "daysOut": 359,
+        "latestDate": "2027-12-03"
+      },
+      {
+        "carrier": "UL",
+        "name": "SriLankan Airlines",
+        "daysOut": 357,
+        "latestDate": "2027-11-23"
+      },
+      {
+        "carrier": "BA",
+        "name": "British Airways",
+        "daysOut": 354,
+        "latestDate": "2027-11-29"
+      },
+      {
+        "carrier": "FJ",
+        "name": "Fiji Airways",
+        "daysOut": 353,
+        "latestDate": "2027-11-28"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 331,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "VA",
+        "name": "Virgin Australia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "B6",
+        "name": "jetBlue",
+        "daysOut": 331,
+        "latestDate": "2027-10-27"
+      },
+      {
+        "carrier": "WY",
+        "name": "Oman Air",
+        "daysOut": 331,
+        "latestDate": "2027-11-02"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 330,
+        "latestDate": "2027-11-05"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 299,
+        "latestDate": "2027-10-04"
+      }
+    ],
+    "eurobonus": [
+      {
+        "carrier": "SK",
+        "name": "SAS Scandinavian",
+        "daysOut": 360,
+        "latestDate": "2027-11-28"
+      }
+    ],
+    "saudia": [
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 359,
+        "latestDate": "2027-12-04"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 345,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "A5",
+        "name": "Air France Hop",
+        "daysOut": 345,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 342,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 342,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "CY",
+        "name": "Cyprus Airways",
+        "daysOut": 338,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AT",
+        "name": "Royal Air Maroc",
+        "daysOut": 338,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "EY",
+        "name": "Etihad Airways",
+        "daysOut": 336,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 336,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "AA",
+        "name": "American Airlines",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 331,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "E9",
+        "name": "Iberojet",
+        "daysOut": 8,
+        "latestDate": "2026-12-02"
+      }
+    ],
+    "turkish": [
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 355,
+        "latestDate": "2027-11-30"
+      }
+    ],
+    "united": [
+      {
+        "carrier": "AI",
+        "name": "Air India",
+        "daysOut": 338,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "CA",
+        "name": "Air China",
+        "daysOut": 338,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "SQ",
+        "name": "Singapore Airlines",
+        "daysOut": 338,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "BR",
+        "name": "EVA Air",
+        "daysOut": 338,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 338,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "HO",
+        "name": "Juneyao Air",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "QK",
+        "name": "Air Canada Express",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "EH",
+        "name": "ANA Wings",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "EN",
+        "name": "AirDolomiti",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 337,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "ZH",
+        "name": "Shenzhen Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "SA",
+        "name": "South African Airways",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "CM",
+        "name": "Copa Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "AS",
+        "name": "Alaska Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "FZ",
+        "name": "Flydubai",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "LX",
+        "name": "SWISS",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "AD",
+        "name": "Azul Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "PB",
+        "name": "PAL Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "SN",
+        "name": "Brussels Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "E6",
+        "name": "Eurowings (Malta)",
+        "daysOut": 337,
+        "latestDate": "2027-11-10"
+      },
+      {
+        "carrier": "EW",
+        "name": "Eurowings",
+        "daysOut": 337,
+        "latestDate": "2027-11-10"
+      },
+      {
+        "carrier": "OU",
+        "name": "Croatia Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-10-30"
+      },
+      {
+        "carrier": "MS",
+        "name": "Egyptair",
+        "daysOut": 337,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "LH",
+        "name": "Lufthansa",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "EI",
+        "name": "Aer Lingus",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "AV",
+        "name": "avianca airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "VL",
+        "name": "Lufthansa City Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "2L",
+        "name": "Helvetic Airways",
+        "daysOut": 337,
+        "latestDate": "2027-11-10"
+      },
+      {
+        "carrier": "AZ",
+        "name": "ITA - Italia Trasporto Aereo",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "OS",
+        "name": "Austrian Airlines",
+        "daysOut": 337,
+        "latestDate": "2027-11-12"
+      },
+      {
+        "carrier": "4Z",
+        "name": "Airlink",
+        "daysOut": 337,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "RV",
+        "name": "Air Canada Rouge",
+        "daysOut": 337,
+        "latestDate": "2027-11-11"
+      },
+      {
+        "carrier": "BT",
+        "name": "airBaltic",
+        "daysOut": 336,
+        "latestDate": "2027-10-29"
+      },
+      {
+        "carrier": "LO",
+        "name": "LOT Polish",
+        "daysOut": 336,
+        "latestDate": "2027-11-03"
+      },
+      {
+        "carrier": "VA",
+        "name": "Virgin Australia",
+        "daysOut": 335,
+        "latestDate": "2027-11-09"
+      },
+      {
+        "carrier": "TP",
+        "name": "TAP Air Portugal",
+        "daysOut": 330,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "ET",
+        "name": "Ethiopian Airlines",
+        "daysOut": 330,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "TK",
+        "name": "Turkish Airlines",
+        "daysOut": 329,
+        "latestDate": "2027-10-15"
+      },
+      {
+        "carrier": "NI",
+        "name": "Portugalia Airlines",
+        "daysOut": 329,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "EK",
+        "name": "Emirates",
+        "daysOut": 319,
+        "latestDate": "2027-10-23"
+      },
+      {
+        "carrier": "4Y",
+        "name": "Discover Airlines",
+        "daysOut": 302,
+        "latestDate": "2027-10-07"
+      },
+      {
+        "carrier": "B6",
+        "name": "jetBlue",
+        "daysOut": 240,
+        "latestDate": "2027-08-06"
+      },
+      {
+        "carrier": "WK",
+        "name": "Edelweiss Air",
+        "daysOut": 223,
+        "latestDate": "2027-06-30"
+      },
+      {
+        "carrier": "A3",
+        "name": "Aegean Airlines",
+        "daysOut": 190,
+        "latestDate": "2027-06-18"
+      },
+      {
+        "carrier": "OA",
+        "name": "Olympic Air",
+        "daysOut": 190,
+        "latestDate": "2027-06-16"
+      },
+      {
+        "carrier": "H3",
+        "name": "THREE",
+        "daysOut": 128,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "NQ",
+        "name": "Air Japan",
+        "daysOut": 127,
+        "latestDate": "2027-03-28"
+      },
+      {
+        "carrier": "YU",
+        "name": "EuroAtlantic Airways",
+        "daysOut": 126,
+        "latestDate": "2027-03-27"
+      },
+      {
+        "carrier": "UX",
+        "name": "Air Europa",
+        "daysOut": 16,
+        "latestDate": "2026-12-10"
+      },
+      {
+        "carrier": "OZ",
+        "name": "Asiana Airlines",
+        "daysOut": 13,
+        "latestDate": "2026-12-16"
+      }
+    ],
+    "virginatlantic": [
+      {
+        "carrier": "VN",
+        "name": "Vietnam Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "KQ",
+        "name": "Kenya Airways",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "SV",
+        "name": "Saudia",
+        "daysOut": 333,
+        "latestDate": "2027-10-23"
+      },
+      {
+        "carrier": "KE",
+        "name": "Korean Air",
+        "daysOut": 333,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "MF",
+        "name": "Xiamen Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "RO",
+        "name": "Tarom",
+        "daysOut": 332,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "DL",
+        "name": "Delta",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "LA",
+        "name": "LATAM Airlines Group",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "LY",
+        "name": "EL AL",
+        "daysOut": 332,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "VS",
+        "name": "Virgin Atlantic",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "SK",
+        "name": "SAS Scandinavian",
+        "daysOut": 329,
+        "latestDate": "2027-11-04"
+      },
+      {
+        "carrier": "KL",
+        "name": "KLM",
+        "daysOut": 299,
+        "latestDate": "2027-09-28"
+      },
+      {
+        "carrier": "AF",
+        "name": "Air France",
+        "daysOut": 299,
+        "latestDate": "2027-09-28"
+      }
+    ],
+    "velocity": [
+      {
+        "carrier": "SQ",
+        "name": "Singapore Airlines",
+        "daysOut": 334,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "QR",
+        "name": "Qatar Airways",
+        "daysOut": 334,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "NH",
+        "name": "All Nippon Airways",
+        "daysOut": 334,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "AC",
+        "name": "Air Canada",
+        "daysOut": 333,
+        "latestDate": "2027-11-07"
+      },
+      {
+        "carrier": "UA",
+        "name": "United Airlines",
+        "daysOut": 333,
+        "latestDate": "2027-11-08"
+      },
+      {
+        "carrier": "HX",
+        "name": "Hong Kong Airlines",
+        "daysOut": 332,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "VA",
+        "name": "Virgin Australia",
+        "daysOut": 331,
+        "latestDate": "2027-11-06"
+      },
+      {
+        "carrier": "NZ",
+        "name": "Air New Zealand",
+        "daysOut": 330,
+        "latestDate": "2027-10-31"
+      },
+      {
+        "carrier": "FC",
+        "name": "Link Airways",
+        "daysOut": 204,
+        "latestDate": "2027-06-11"
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+ "ok": true,
+ "source": "avios-cli",
+ "origin": "LON",
+ "destination": "MAD",
+ "month": "2027-01",
+ "originCity": "London",
+ "destinationCity": "Madrid",
+ "monthsAvailable": [
+  "2026-12",
+  "2027-01",
+  "2027-02"
+ ],
+ "days": [
+  {
+   "date": "2027-01-02",
+   "level": 1,
+   "outOfRange": false,
+   "journeyCount": 1,
+   "journeys": [
+    {
+     "direct": true,
+     "duration": 150,
+     "peak": true,
+     "segments": [
+      {
+       "from": "LHR",
+       "to": "MAD",
+       "fromCity": "London",
+       "toCity": "Madrid",
+       "depart": "2027-01-02T07:15:00",
+       "arrive": "2027-01-02T10:45:00",
+       "duration": 150,
+       "carrier": "BA",
+       "flight": "BA0456",
+       "operator": "BA",
+       "operatorFlight": "BA0456",
+       "peak": true,
+       "equipment": "A320",
+       "cabins": {
+        "economy": {
+         "seats": 2,
+         "rbd": [
+          "X"
+         ],
+         "voucherOnly": false
+        },
+        "business": {
+         "seats": 4,
+         "rbd": [
+          "U"
+         ],
+         "voucherOnly": false
+        }
+       }
+      }
+     ],
+     "cabins": {
+      "economy": {
+       "seats": 2,
+       "voucherOnly": false
+      },
+      "business": {
+       "seats": 4,
+       "voucherOnly": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "level": 1,
+   "outOfRange": false,
+   "journeyCount": 3,
+   "journeys": [
+    {
+     "direct": true,
+     "duration": 150,
+     "peak": false,
+     "segments": [
+      {
+       "from": "LHR",
+       "to": "MAD",
+       "fromCity": null,
+       "toCity": null,
+       "depart": "2027-01-05T07:15:00",
+       "arrive": "2027-01-05T10:45:00",
+       "duration": 150,
+       "carrier": "BA",
+       "flight": "BA0456",
+       "operator": "BA",
+       "operatorFlight": "BA0456",
+       "peak": false,
+       "cabins": {
+        "economy": {
+         "seats": 9,
+         "rbd": [
+          "X"
+         ],
+         "voucherOnly": false
+        },
+        "business": {
+         "seats": 2,
+         "rbd": [
+          "I"
+         ],
+         "voucherOnly": true
+        }
+       }
+      }
+     ],
+     "cabins": {
+      "economy": {
+       "seats": 9,
+       "voucherOnly": false
+      },
+      "business": {
+       "seats": 2,
+       "voucherOnly": true
+      }
+     }
+    },
+    {
+     "direct": true,
+     "duration": 145,
+     "peak": true,
+     "segments": [
+      {
+       "from": "LHR",
+       "to": "MAD",
+       "fromCity": null,
+       "toCity": null,
+       "depart": "2027-01-05T09:00:00",
+       "arrive": "2027-01-05T12:25:00",
+       "duration": 145,
+       "carrier": "IB",
+       "flight": "IB0718",
+       "operator": "IB",
+       "operatorFlight": "IB0718",
+       "peak": true,
+       "cabins": {
+        "economy": {
+         "seats": 4,
+         "rbd": [
+          "X"
+         ],
+         "voucherOnly": false
+        }
+       }
+      }
+     ],
+     "cabins": {
+      "economy": {
+       "seats": 4,
+       "voucherOnly": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "level": 3,
+   "outOfRange": true,
+   "journeyCount": 0,
+   "journeys": []
+  }
+ ]
+}

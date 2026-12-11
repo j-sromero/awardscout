@@ -1,0 +1,37 @@
+{
+  "source": "https://www.qatarairways.com/en-pt/Privilege-Club/qcalculator.html",
+  "retrievedAt": "2026-12-07T17:57:23.456Z",
+  "method": "Selected each route and date in the public calculator, checked the calendar's peak label and economy price, and recorded the displayed cabin prices.",
+  "settings": {
+    "airline": "Qatar Airways",
+    "membership": "Burgundy",
+    "tripType": "one-way",
+    "class": "All"
+  },
+  "sampleDates": {
+    "offPeak": "2026-12-08",
+    "peak": "2026-12-20"
+  },
+  "limitations": [
+    "Prices are calculator references, not verified award availability or a guarantee that a cabin is offered.",
+    "The calendar labels were verified for these routes and dates only; do not assume the same labels apply to other dates or routes.",
+    "The calculator reported a calendar JavaScript error during an earlier session; the previous September sample was superseded because some values could have been stale."
+  ],
+  "observations": [
+    { "origin": "JFK", "destination": "DOH", "offPeak": { "economy": 35000, "business": 70000, "first": 105000 }, "peak": { "economy": 47500, "business": 94500, "first": 142000 } },
+    { "origin": "LAX", "destination": "DOH", "offPeak": { "economy": 35000, "business": 70000, "first": 105000 }, "peak": { "economy": 47500, "business": 94500, "first": 142000 } },
+    { "origin": "ORD", "destination": "DOH", "offPeak": { "economy": 35000, "business": 70000, "first": 105000 }, "peak": { "economy": 47500, "business": 94500, "first": 142000 } },
+    { "origin": "MIA", "destination": "DOH", "offPeak": { "economy": 35000, "business": 70000, "first": 105000 }, "peak": { "economy": 47500, "business": 94500, "first": 142000 } },
+    { "origin": "LHR", "destination": "DOH", "offPeak": { "economy": 21500, "business": 43000, "first": 86000 }, "peak": { "economy": 24500, "business": 54000, "first": 108000 } },
+    { "origin": "CDG", "destination": "DOH", "offPeak": { "economy": 21500, "business": 43000, "first": 64500 }, "peak": { "economy": 24500, "business": 54000, "first": 84000 } },
+    { "origin": "MAD", "destination": "DOH", "offPeak": { "economy": 21500, "business": 43000, "first": 64500 }, "peak": { "economy": 24500, "business": 54000, "first": 84000 } },
+    { "origin": "SIN", "destination": "DOH", "offPeak": { "economy": 25000, "business": 50000, "first": 75000 }, "peak": { "economy": 30000, "business": 62500, "first": 97500 } },
+    { "origin": "BKK", "destination": "DOH", "offPeak": { "economy": 25000, "business": 50000, "first": 75000 }, "peak": { "economy": 30000, "business": 62500, "first": 97500 } },
+    { "origin": "DOH", "destination": "MLE", "offPeak": { "economy": 17500, "business": 35000, "first": 52500 }, "peak": { "economy": 20000, "business": 44000, "first": 68500 } },
+    { "origin": "DOH", "destination": "NRT", "offPeak": { "economy": 30000, "business": 60000, "first": 90000 }, "peak": { "economy": 36000, "business": 75000, "first": 117000 } },
+    { "origin": "DOH", "destination": "SYD", "offPeak": { "economy": 35000, "business": 70000, "first": 105000 }, "peak": { "economy": 47500, "business": 94500, "first": 142000 } },
+    { "origin": "DOH", "destination": "JNB", "offPeak": { "economy": 22500, "business": 45000, "first": 67500 }, "peak": { "economy": 26000, "business": 56500, "first": 88000 } },
+    { "origin": "MAD", "destination": "MLE", "offPeak": { "economy": 32500, "business": 65000, "first": 97500 }, "peak": { "economy": 39000, "business": 78000, "first": 117000 } },
+    { "origin": "MLE", "destination": "DOH", "offPeak": { "economy": 17500, "business": 35000, "first": 52500 }, "peak": { "economy": 20000, "business": 44000, "first": 68500 } }
+  ]
+}
